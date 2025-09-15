@@ -1,0 +1,69 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle del Usuario</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background-color: #f0f4ff;
+        }
+        .card {
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .section-title {
+            color: #0d6efd;
+            border-bottom: 2px solid #0d6efd;
+            display: inline-block;
+            padding-bottom: 3px;
+            margin-top: 20px;
+        }
+        .badge {
+            font-size: 0.85rem;
+            margin-right: 5px;
+        }
+        .btn-back {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <a href="{% url 'user_list' %}" class="btn btn-secondary btn-back"><i class="bi bi-arrow-left-circle"></i> Volver a la lista</a>
+        <div class="card p-4">
+            <div class="row g-4">
+                <div class="col-md-4 text-center">
+                    <img src="{{ user.picture.large }}" class="img-fluid rounded-circle mb-3" alt="{{ user.name.first }}">
+                    <h3>{{ user.name.title }} {{ user.name.first }} {{ user.name.last }}</h3>
+                    <p><span class="badge bg-info"><i class="bi bi-gender-{{ user.gender }}"></i> {{ user.gender|title }}</span></p>
+                    <p><span class="badge bg-success"><i class="bi bi-calendar-event"></i> {{ user.dob.age }} años</span></p>
+                    <p><span class="badge bg-warning text-dark"><i class="bi bi-geo-alt-fill"></i> {{ user.nat }}</span></p>
+                </div>
+                <div class="col-md-8">
+                    <h4 class="section-title">Contacto</h4>
+                    <p><i class="bi bi-envelope"></i> {{ user.email }}</p>
+                    <p><i class="bi bi-telephone-fill"></i> {{ user.phone }}</p>
+                    <p><i class="bi bi-phone-fill"></i> {{ user.cell }}</p>
+
+                    <h4 class="section-title">Ubicación</h4>
+                    <p>{{ user.location.street.number }} {{ user.location.street.name }}</p>
+                    <p>{{ user.location.city }}, {{ user.location.state }}, {{ user.location.country }}</p>
+                    <p><strong>Código Postal:</strong> {{ user.location.postcode }}</p>
+                    <p><strong>Coordenadas:</strong> {{ user.location.coordinates.latitude }}, {{ user.location.coordinates.longitude }}</p>
+                    <p><strong>Zona Horaria:</strong> {{ user.location.timezone.offset }} ({{ user.location.timezone.description }})</p>
+
+                    <h4 class="section-title">Cuenta</h4>
+                    <p><strong>UUID:</strong> {{ user.login.uuid }}</p>
+                    <p><strong>Usuario:</strong> {{ user.login.username }}</p>
+                    <p><strong>Fecha de Nacimiento:</strong> {{ user.dob.date|date:"d-m-Y" }} ({{ user.dob.age }} años)</p>
+                    <p><strong>Registrado Desde:</strong> {{ user.registered.date|date:"d-m-Y" }} ({{ user.registered.age }} años)</p>
+                    <p><strong>ID:</strong> {{ user.id.name }} - {{ user.id.value }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
